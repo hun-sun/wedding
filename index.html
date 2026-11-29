@@ -2,11 +2,774 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>민경 & 지훈의 결혼식</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>양지훈 · 선민경 결혼합니다 | 2027.04.24</title>
+
+  <!-- 카카오톡 / 메신저 링크 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="양지훈 ♥ 선민경 결혼합니다" />
+  <meta property="og:description" content="2027년 4월 24일 토요일 오후 5시, 그랜드 모먼트 6F 시그니처홀" />
+  <meta property="og:image" content="assets/001.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#F4EFE8;
+      --bg-soft:#FBF8F3;
+      --ink:#3A352F;
+      --ink-soft:#6E665B;
+      --muted:#A39A8C;
+      --sage:#9CA58C;
+      --sage-deep:#7E886E;
+      --line:#E2DACD;
+      --card:#FFFFFF;
+      --serif:'Gowun Dodum', sans-serif;
+      --disp:'Cormorant Garamond', 'Gowun Dodum', sans-serif;
+      --ease:cubic-bezier(.22,.61,.36,1);
+    }
+
+    *{box-sizing:border-box;}
+    html{
+      -webkit-text-size-adjust:100%;
+      overflow-x:hidden;
+      scroll-snap-type:y mandatory;   /* 루트에 걸면 뷰포트로 전파됨 → 단일 스크롤러 (터치용) */
+    }
+    html,body{margin:0;padding:0;}
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--serif);
+      font-weight:300;
+      line-height:1.9;
+      letter-spacing:.01em;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block;}
+    a{color:inherit;text-decoration:none;}
+
+    /* ---------- layout primitives ---------- */
+    section{position:relative;}
+    .screen{
+      height:100vh;
+      height:100dvh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      padding:0 28px;
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    .screen > .wrap{margin-block:auto;padding-block:clamp(18px,5vh,60px);}
+    .snap{scroll-snap-align:start;}
+    .wrap{width:100%;max-width:540px;margin-left:auto;margin-right:auto;}
+    .pane{display:none;}  /* 데스크톱에서만 사진 패널로 등장 */
+
+    /* editorial eyebrow: 01 — INVITATION */
+    .eyebrow{
+      font-family:var(--disp);
+      text-transform:uppercase;
+      letter-spacing:.42em;
+      font-size:.78rem;
+      font-weight:500;
+      color:var(--sage-deep);
+      display:inline-flex;
+      align-items:center;
+      gap:.9em;
+      margin:0 0 30px;
+    }
+    .eyebrow .idx{
+      font-size:.72rem;
+      color:var(--muted);
+      letter-spacing:.2em;
+    }
+    .eyebrow .bar{width:26px;height:1px;background:var(--sage);opacity:.6;}
+
+    .kr-title{
+      font-family:var(--serif);
+      font-weight:300;
+      font-size:1.55rem;
+      letter-spacing:.14em;
+      margin:0 0 34px;
+      color:var(--ink);
+    }
+
+    .rule{width:1px;height:54px;background:var(--line);margin:0 auto;}
+    .rule-h{width:40px;height:1px;background:var(--line);margin:28px auto;}
+
+    /* ---------- reveal ---------- */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);}
+    .reveal.in{opacity:1;transform:none;}
+    .reveal.d1{transition-delay:.12s;}
+    .reveal.d2{transition-delay:.24s;}
+    .reveal.d3{transition-delay:.36s;}
+    .reveal.d4{transition-delay:.48s;}
+    @media (prefers-reduced-motion:reduce){
+      .reveal{opacity:1;transform:none;transition:none;}
+      html{scroll-behavior:auto;}
+    }
+
+    /* ---------- COVER ---------- */
+    #cover{
+      height:100vh;
+      height:100dvh;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      align-items:center;
+      text-align:center;
+      color:#fff;
+      overflow:hidden;
+      padding:9vh 24px calc(5vh + env(safe-area-inset-bottom));
+    }
+    #cover .bg{
+      position:absolute;inset:0;
+      background:url('assets/001.jpg') center 30% / cover no-repeat;
+      z-index:0;
+    }
+    #cover .scrim{
+      position:absolute;inset:0;z-index:1;
+      background:
+        linear-gradient(to bottom, rgba(40,34,28,.52) 0%, rgba(40,34,28,0) 32%),
+        linear-gradient(to top, rgba(40,34,28,.62) 0%, rgba(40,34,28,0) 46%);
+    }
+    #cover > *{position:relative;z-index:2;width:100%;}
+    .cover-top{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:2vh;}
+    .cover-label{font-family:var(--disp);letter-spacing:.5em;text-transform:uppercase;font-size:.82rem;font-weight:500;text-shadow:0 2px 16px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45);}
+    .cover-script{font-family:var(--disp);font-style:italic;font-weight:400;font-size:1.22rem;letter-spacing:.02em;opacity:.98;text-shadow:0 2px 18px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45);}
+    .cover-names{
+      font-family:var(--serif);font-weight:200;
+      font-size:clamp(1.5rem,6vw,2.5rem);
+      letter-spacing:.16em;line-height:1.3;margin:0 0 4px;
+      text-shadow:0 2px 24px rgba(0,0,0,.5),0 1px 4px rgba(0,0,0,.45);
+    }
+    .cover-names .amp{display:inline;font-family:var(--disp);font-style:italic;font-weight:300;font-size:.54em;margin:0 .45em;opacity:.9;vertical-align:middle;}
+    .cover-bottom{display:flex;flex-direction:column;align-items:center;gap:16px;}
+    .cover-info{font-size:.95rem;letter-spacing:.14em;font-weight:300;text-shadow:0 2px 16px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.4);}
+    .cover-info b{font-weight:400;}
+    .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--disp);letter-spacing:.3em;font-size:.62rem;text-transform:uppercase;opacity:.85;}
+    .scroll-cue .dot{width:1px;height:40px;background:rgba(255,255,255,.7);animation:cue 2.4s var(--ease) infinite;transform-origin:top;}
+    @keyframes cue{0%{transform:scaleY(0);opacity:0;}30%{opacity:1;}100%{transform:scaleY(1);opacity:0;}}
+    /* 모바일 대문 글씨 축소 (데스크톱은 별도 규칙으로 유지) */
+    @media (max-width:767px){
+      .cover-label{font-size:.72rem;letter-spacing:.42em;}
+      .cover-script{font-size:1rem;}
+      .cover-info{font-size:.82rem;letter-spacing:.1em;}
+      .cover-top{gap:12px;}
+    }
+
+    /* ---------- greeting ---------- */
+    .greet-body{
+      font-size:1.12rem;font-weight:300;line-height:2.5;color:var(--ink);
+      letter-spacing:.02em;
+    }
+    .greet-body .big{font-size:1.2rem;}
+    .family{
+      margin-top:14px;font-size:1.02rem;line-height:2.7;color:var(--ink-soft);font-weight:300;
+    }
+    .family .p{color:var(--muted);font-size:.92rem;letter-spacing:.06em;}
+    .family .rel{color:var(--sage-deep);font-size:.82rem;margin:0 .35em;letter-spacing:.1em;}
+    .family .child{color:var(--ink);font-size:1.18rem;font-weight:400;letter-spacing:.12em;margin-left:.2em;}
+
+    /* ---------- gallery ---------- */
+    #gallery .wrap{max-width:760px;}
+    .gallery-script{font-family:var(--disp);font-style:italic;font-weight:400;font-size:1.5rem;letter-spacing:.02em;color:var(--sage-deep);margin-top:4px;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;}
+    .g-item{margin:0;overflow:hidden;border-radius:2px;background:var(--line);line-height:0;}
+    .g-item img{width:100%;aspect-ratio:3/4;object-fit:cover;cursor:zoom-in;transition:transform .9s var(--ease);}
+    .g-item img:hover{transform:scale(1.05);}
+
+    /* ---------- date / countdown ---------- */
+    .date-head{font-family:var(--disp);font-size:clamp(2.6rem,12vw,3.4rem);font-weight:300;letter-spacing:.06em;line-height:1.1;color:var(--ink);}
+    .date-sub{margin-top:14px;font-size:.98rem;letter-spacing:.2em;color:var(--ink-soft);font-weight:300;}
+
+    .cal{margin:30px auto 6px;max-width:320px;}
+    .cal table{width:100%;border-collapse:collapse;}
+    .cal th{font-family:var(--disp);font-weight:500;letter-spacing:.1em;font-size:.72rem;color:var(--muted);text-transform:uppercase;padding:0 0 14px;}
+    .cal td{font-size:.92rem;font-weight:300;color:var(--ink-soft);padding:7px 0;text-align:center;}
+    .cal td.sun{color:#c58b85;}
+    .cal td.mark{position:relative;color:#fff;font-weight:400;}
+    .cal td.mark span{position:relative;z-index:2;}
+    .cal td.mark::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:var(--sage);transform:translate(-50%,-50%);}
+
+    .count{display:flex;justify-content:center;gap:0;margin:26px auto 0;max-width:380px;}
+    .count .u{flex:1;display:flex;flex-direction:column;gap:8px;position:relative;}
+    .count .u + .u::before{content:":";position:absolute;left:-2px;top:12px;color:var(--muted);font-family:var(--disp);font-size:1.2rem;}
+    .count .n{font-family:var(--disp);font-size:2.1rem;font-weight:400;color:var(--ink);line-height:1;}
+    .count .l{font-family:var(--disp);text-transform:uppercase;letter-spacing:.18em;font-size:.62rem;color:var(--muted);}
+    .dplus{margin-top:28px;font-size:.98rem;line-height:2.1;color:var(--ink-soft);font-weight:300;letter-spacing:.04em;}
+    .dplus b{color:var(--sage-deep);font-weight:400;}
+    .dplus .range{display:block;margin-top:6px;font-family:var(--disp);letter-spacing:.14em;font-size:.82rem;color:var(--muted);}
+
+    /* ---------- location ---------- */
+    #location .wrap{max-width:560px;}
+    .place{font-family:var(--serif);font-weight:400;font-size:1.3rem;letter-spacing:.08em;color:var(--ink);}
+    .place-sub{margin-top:10px;font-size:.95rem;color:var(--ink-soft);font-weight:300;letter-spacing:.04em;}
+    .tel{display:inline-flex;align-self:center;align-items:center;gap:8px;margin-top:14px;font-family:var(--disp);letter-spacing:.14em;font-size:1rem;color:var(--sage-deep);border-bottom:1px solid var(--line);padding-bottom:3px;}
+
+    .map-card{margin:34px auto 0;border:1px solid var(--line);background:var(--card);padding:10px;border-radius:2px;}
+    .map-card img{width:100%;border-radius:1px;cursor:zoom-in;}
+    .btn-row{display:flex;gap:10px;margin:14px auto 0;flex-wrap:wrap;justify-content:center;}
+    .btn{
+      flex:1 1 0;min-width:120px;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px 10px;border:1px solid var(--line);background:var(--bg-soft);
+      font-family:var(--serif);font-size:.86rem;font-weight:400;letter-spacing:.04em;color:var(--ink);
+      border-radius:2px;cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease);
+    }
+    .btn:hover,.btn:active{background:#fff;border-color:var(--sage);}
+    .btn .pin{width:16px;height:16px;flex:none;}
+    .btn.wide{flex-basis:100%;}
+
+    .ways{margin-top:40px;text-align:left;border-top:1px solid var(--line);}
+    .way{border-bottom:1px solid var(--line);}
+    .way summary{
+      list-style:none;cursor:pointer;padding:18px 4px;display:flex;align-items:center;justify-content:space-between;
+      font-size:1rem;font-weight:400;letter-spacing:.08em;color:var(--ink);
+    }
+    .way summary::-webkit-details-marker{display:none;}
+    .way summary .lab{display:flex;align-items:center;gap:12px;}
+    .way summary .lab .tag{font-family:var(--disp);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-deep);border:1px solid var(--line);border-radius:20px;padding:3px 10px;}
+    .way summary .chev{width:10px;height:10px;border-right:1.3px solid var(--muted);border-bottom:1.3px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease);margin-right:6px;}
+    .way[open] summary .chev{transform:rotate(-135deg);}
+    .way .body{padding:2px 6px 22px;font-size:.92rem;line-height:1.95;color:var(--ink-soft);font-weight:300;}
+    .way .body .line{display:block;}
+    .way .body .k{color:var(--sage-deep);font-weight:400;margin-right:6px;}
+    .way .body .routes{color:var(--muted);font-size:.84rem;letter-spacing:.02em;}
+
+    /* ---------- account ---------- */
+    #account .wrap{max-width:520px;}
+    .acc-sub{font-size:1rem;line-height:2.1;color:var(--ink-soft);font-weight:300;}
+    .tabs{display:flex;gap:8px;margin:34px auto 22px;max-width:320px;background:var(--bg-soft);border:1px solid var(--line);border-radius:40px;padding:5px;}
+    .tab{flex:1;padding:11px 0;border:none;background:transparent;cursor:pointer;border-radius:40px;
+      font-family:var(--serif);font-size:.95rem;font-weight:400;letter-spacing:.1em;color:var(--muted);transition:all .35s var(--ease);}
+    .tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 10px rgba(58,53,47,.08);}
+    .panel{display:none;flex-direction:column;gap:14px;}
+    .panel.on{display:flex;animation:fade .5s var(--ease);}
+    @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+    .acct{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background:var(--card);border:1px solid var(--line);border-radius:3px;padding:20px 22px;text-align:left;
+    }
+    .acct .who{font-size:.82rem;letter-spacing:.14em;color:var(--sage-deep);margin-bottom:7px;}
+    .acct .no{font-family:var(--disp);font-size:1.02rem;letter-spacing:.06em;color:var(--ink);}
+    .acct .no b{font-family:var(--serif);font-weight:400;font-size:.92rem;letter-spacing:.04em;margin-right:8px;}
+    .copy{flex:none;width:42px;height:42px;border:1px solid var(--line);background:var(--bg-soft);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease),border-color .3s var(--ease);}
+    .copy:hover{background:#fff;border-color:var(--sage);}
+    .copy svg{width:16px;height:16px;stroke:var(--sage-deep);}
+
+    /* ---------- closing ---------- */
+    #closing{height:100vh;height:100dvh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;}
+    #closing .bg{position:absolute;inset:0;z-index:0;background:url('assets/002.jpg') center 22% / cover no-repeat;}
+    #closing .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom, rgba(40,34,28,.30) 0%, rgba(40,34,28,.48) 50%, rgba(40,34,28,.40) 100%);}
+    #closing .wrap{position:relative;z-index:2;}
+    .close-en{font-family:var(--disp);font-style:italic;font-weight:400;font-size:1.5rem;letter-spacing:.03em;text-shadow:0 1px 16px rgba(0,0,0,.4);}
+    .close-ko{margin:26px auto 0;font-size:1rem;line-height:2.3;font-weight:300;letter-spacing:.04em;text-shadow:0 1px 14px rgba(0,0,0,.4);}
+    .close-names{margin-top:34px;font-size:1.15rem;letter-spacing:.2em;font-weight:300;text-shadow:0 1px 14px rgba(0,0,0,.4);}
+    .close-date{margin-top:14px;font-family:var(--disp);letter-spacing:.3em;font-size:.82rem;opacity:.9;}
+
+    /* ---------- lightbox ---------- */
+    #lb{position:fixed;inset:0;z-index:50;background:rgba(30,26,22,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;}
+    #lb.on{display:flex;animation:fade .3s var(--ease);}
+    #lb img{max-width:100%;max-height:88vh;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+    #lb .x{position:absolute;top:20px;right:24px;color:#fff;font-family:var(--disp);font-size:1.6rem;opacity:.8;}
+
+    /* ---------- toast ---------- */
+    #toast{position:fixed;left:50%;bottom:40px;translate:-50% 20px;z-index:60;
+      background:rgba(58,53,47,.95);color:#fff;padding:13px 26px;border-radius:40px;font-size:.88rem;letter-spacing:.06em;
+      opacity:0;pointer-events:none;transition:opacity .35s var(--ease),translate .35s var(--ease);}
+    #toast.on{opacity:1;translate:-50% 0;}
+
+    /* desktop refinement */
+    @media (min-width:768px){
+      body{line-height:2;}
+      .screen{padding:0 40px;}
+      .cover-names{font-size:2.7rem;}
+      .cover-script{font-size:1.05rem;}
+      .cover-label{font-size:.76rem;}
+      .cover-info{font-size:.86rem;letter-spacing:.12em;}
+      .count{max-width:420px;}
+      .count .n{font-size:2.5rem;}
+    }
+
+    /* ======= DESKTOP: 에디토리얼 분할 스프레드 ======= */
+    @media (min-width:1024px){
+      /* 콘텐츠 섹션: 이미지 반 | 텍스트 반 (이미지 왼쪽) */
+      .split{
+        flex-direction:row-reverse;   /* 콘텐츠 왼쪽 · 사진 오른쪽 */
+        align-items:stretch;
+        justify-content:flex-start;
+        padding:0;
+        overflow:hidden;
+      }
+      .pane{
+        display:block;
+        flex:1 1 50%;
+        align-self:stretch;
+        background-color:#ffffff;       /* 사진 뒤 흰 배경 (패널 전체) */
+        background-size:contain;         /* 중앙 박스 안에서 전체가 보이게 */
+        background-position:center;
+        background-repeat:no-repeat;
+        background-origin:content-box;   /* 이미지 영역을 content box(중앙)로 제한 */
+        background-clip:border-box;      /* 흰 배경은 패널 전체에 */
+        padding:25vh 12.5%;              /* 가로·세로 각 50% 박스만 남김 */
+      }
+      #greeting .pane{background-image:url('assets/004.jpg');}
+      #date     .pane{background-image:url('assets/006.jpg');background-size:cover;background-position:center;}
+      #location .pane{
+        background-image:url('assets/location_map.png');
+        background-size:contain;background-position:center;background-repeat:no-repeat;
+        background-color:#ffffff;cursor:zoom-in;
+        padding:4vh 4%;background-origin:content-box;background-clip:border-box;  /* 약도는 크게 유지 */
+      }
+      #account  .pane{background-image:url('assets/003.jpg');background-position:center 30%;}
+
+      .split > .wrap{
+        flex:1 1 50%;
+        width:50%;
+        max-width:none;
+        height:100%;
+        margin:0;
+        padding:9vh 5.5vw;
+        display:flex;
+        flex-direction:column;
+        overflow-y:auto;
+        text-align:center;
+      }
+      #location .wrap,#account .wrap{max-width:none;}
+      #location .wrap{padding-block:6vh;}
+      #location .map-card{display:none;}   /* 약도는 좌측 패널로 이동 */
+      /* 세로 가운데 정렬 + 넘칠 땐 스크롤 (flex auto-margin 기법) */
+      .split > .wrap > *:first-child{margin-top:auto;}
+      .split > .wrap > *:last-child{margin-bottom:auto;}
+
+      /* 갤러리: 데스크톱 3열 */
+      #gallery .wrap{max-width:980px;}
+      #gallery .grid{grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+      /* 커버·맺음: 풀블리드 대신 가운데 세로 액자(사진 ~640px) + 글자 오버레이 */
+      #cover,#closing{max-width:640px;margin-inline:auto;}
+      .cover-names{font-size:2.5rem;}
+
+      /* 데스크톱에서 지도/계좌 카드 폭 정돈 */
+      .map-card{max-width:460px;}
+      /* flex 컬럼 안에서 margin:auto가 내용폭으로 수축시키는 것 방지 — 확정 폭 부여 */
+      .cal{width:320px;max-width:100%;}
+      .count{width:380px;max-width:100%;}
+      .tabs{width:300px;max-width:100%;}
+
+      /* 데스크톱 가독성: 작은 글자들을 키움 */
+      .eyebrow{font-size:.88rem;}
+      .greet-body{font-size:1.24rem;line-height:2.5;}
+      .greet-body .big{font-size:1.34rem;}
+      .family{font-size:1.12rem;}
+      .family .p{font-size:1rem;}
+      .family .child{font-size:1.3rem;}
+      .date-sub{font-size:1.12rem;}
+      .cal th{font-size:.82rem;}
+      .cal td{font-size:1.02rem;}
+      .dplus{font-size:1.14rem;line-height:2.2;}
+      .dplus .range{font-size:1.04rem;letter-spacing:.16em;}
+      .place{font-size:1.55rem;}
+      .place-sub{font-size:1.08rem;}
+      .tel{font-size:1.14rem;}
+      .way summary{font-size:1.1rem;}
+      .way .body{font-size:1.02rem;}
+      .way .body .routes{font-size:.92rem;}
+      .acc-sub{font-size:1.14rem;line-height:2.2;}
+      .kr-title{font-size:1.85rem;}
+      .acct .who{font-size:.92rem;}
+      .acct .no{font-size:1.14rem;}
+      .acct .no b{font-size:1rem;}
+    }
+  </style>
 </head>
 <body>
-  <h1>민경 & 지훈</h1>
-  <p>저희 결혼합니다.</p>
+
+  <!-- ============ COVER ============ -->
+  <section id="cover" class="snap">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="cover-top reveal in">
+      <div class="cover-label">The Wedding of</div>
+      <div class="cover-script">We’re getting married</div>
+    </div>
+    <div class="cover-bottom reveal in d2">
+      <h1 class="cover-names">양지훈<span class="amp">and</span>선민경</h1>
+      <div class="cover-info"><b>2027. 04. 24</b> &nbsp;SATURDAY&nbsp; <b>PM 5:00</b><br>그랜드 모먼트 6F 시그니처홀</div>
+      <div class="scroll-cue"><span>Scroll</span><span class="dot"></span></div>
+    </div>
+  </section>
+
+  <!-- ============ GREETING ============ -->
+  <section id="greeting" class="screen snap split">
+    <div class="pane"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal"><span class="idx">01</span><span class="bar"></span>Invitation</div>
+      <p class="greet-body reveal d1">
+        <span class="big">봄이 깊어가는 어느 날,<br>저희 두 사람이 부부가 됩니다.</span><br><br>
+        소중한 분들과<br>그 시작의 순간을<br>함께하고 싶습니다.
+      </p>
+      <div class="rule-h reveal d2"></div>
+      <div class="family reveal d3">
+        <div><span class="p">양민용 · 김수영</span><span class="rel">의 아들</span><span class="child">지훈</span></div>
+        <div><span class="p">선윤기 · 이상희</span><span class="rel">의 딸</span><span class="child">민경</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATE / COUNTDOWN ============ -->
+  <section id="date" class="screen snap split">
+    <div class="pane"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal"><span class="idx">02</span><span class="bar"></span>Save the Date</div>
+      <div class="date-head reveal d1">2027. 04. 24</div>
+      <div class="date-sub reveal d1">토요일 오후 5시</div>
+
+      <div class="cal reveal d2" id="cal"></div>
+
+      <div class="count reveal d3" id="count">
+        <div class="u"><span class="n" id="d">--</span><span class="l">Days</span></div>
+        <div class="u"><span class="n" id="h">--</span><span class="l">Hours</span></div>
+        <div class="u"><span class="n" id="m">--</span><span class="l">Min</span></div>
+        <div class="u"><span class="n" id="s">--</span><span class="l">Sec</span></div>
+      </div>
+
+      <div class="dplus reveal d4">
+        처음 만난 날로부터 <b id="together">—</b>번째 날,<br>두 사람이 부부가 됩니다.
+        <span class="range">2020. 03. 15 &nbsp;→&nbsp; 2027. 04. 24</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION ============ -->
+  <section id="location" class="screen snap split">
+    <div class="pane"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal"><span class="idx">03</span><span class="bar"></span>Location</div>
+      <div class="place reveal d1">그랜드 모먼트 6F 시그니처홀</div>
+      <div class="place-sub reveal d1">부산광역시 남구 대연동 황령대로 401-9</div>
+      <a class="tel reveal d1" href="tel:051-922-2210">T. 051-922-2210</a>
+
+      <div class="map-card reveal d2">
+        <img src="assets/location_map.png" alt="그랜드 모먼트 약도 (눌러서 크게 보기)" id="mapimg" />
+      </div>
+
+      <div class="btn-row reveal d2">
+        <a class="btn" id="naver" href="https://map.naver.com/p/entry/place/1504813508" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="#2DB400" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>네이버지도</a>
+        <a class="btn" id="kakao" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="#F7B500" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>카카오맵</a>
+      </div>
+
+      <div class="ways reveal d3">
+        <details class="way" open>
+          <summary><span class="lab"><span class="tag">Subway</span>지하철</span><span class="chev"></span></summary>
+          <div class="body">
+            <span class="line"><span class="k">2호선 남천역</span>4번 출구 → 셔틀버스 이용</span>
+          </div>
+        </details>
+
+        <details class="way">
+          <summary><span class="lab"><span class="tag">Bus</span>버스</span><span class="chev"></span></summary>
+          <div class="body">
+            <span class="line"><span class="k">대남교차로 · 남천역</span>셔틀버스 이용</span>
+            <span class="line routes">20, 39, 40, 41, 42, 51, 83-1, 83, 108, 131, 155, 1001, 1003</span>
+            <span class="line" style="margin-top:10px;"><span class="k">동원 보라 아파트</span>도보 5분</span>
+            <span class="line routes">38, 583</span>
+          </div>
+        </details>
+
+        <details class="way">
+          <summary><span class="lab"><span class="tag">Train</span>철도</span><span class="chev"></span></summary>
+          <div class="body">
+            <span class="line">부산역 → 지하철 1호선(노포 방면) → 서면역에서 2호선 환승(장산 방면) → 남천역 4번 출구 → 셔틀버스 이용</span>
+          </div>
+        </details>
+
+        <details class="way">
+          <summary><span class="lab"><span class="tag">Shuttle</span>셔틀버스</span><span class="chev"></span></summary>
+          <div class="body">
+            <span class="line">2호선 남천역 4번 출구 230m 앞 <span class="k">더샵 입구</span>(103동 근처)에서 승·하차</span>
+          </div>
+        </details>
+
+        <details class="way">
+          <summary><span class="lab"><span class="tag">Parking</span>주차</span><span class="chev"></span></summary>
+          <div class="body">
+            <span class="line">본 건물 B5층 · B1층 · 지상 주차장 · 타워 주차장</span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="screen snap">
+    <div class="wrap">
+      <div class="eyebrow reveal"><span class="bar"></span>Gallery<span class="bar"></span></div>
+      <div class="gallery-script reveal d1">the beginning of us</div>
+      <div class="grid reveal d2">
+        <figure class="g-item"><img src="assets/001.jpg" alt="웨딩 사진" loading="lazy" /></figure>
+        <figure class="g-item"><img src="assets/002.jpg" alt="웨딩 사진" loading="lazy" /></figure>
+        <figure class="g-item"><img src="assets/003.jpg" alt="웨딩 사진" loading="lazy" /></figure>
+        <figure class="g-item"><img src="assets/004.jpg" alt="웨딩 사진" loading="lazy" /></figure>
+        <figure class="g-item"><img src="assets/005.jpg" alt="웨딩 사진" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACCOUNT ============ -->
+  <section id="account" class="screen snap split">
+    <div class="pane"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal"><span class="idx">04</span><span class="bar"></span>Account</div>
+      <h2 class="kr-title reveal d1">마음 전하실 곳</h2>
+      <p class="acc-sub reveal d1">축하해 주시는 모든 마음에<br>깊이 감사드립니다.</p>
+
+      <div class="tabs reveal d2">
+        <button class="tab on" data-p="groom">신랑측</button>
+        <button class="tab" data-p="bride">신부측</button>
+      </div>
+
+      <div class="panels">
+      <div class="panel on reveal d2" id="groom">
+        <div class="acct">
+          <div><div class="who">아버지 · 양민용</div><div class="no"><b>국민은행</b><span>563402-97-101121</span></div></div>
+          <button class="copy" aria-label="복사"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <div class="acct">
+          <div><div class="who">어머니 · 김수영</div><div class="no"><b>국민은행</b><span>115301-04-033796</span></div></div>
+          <button class="copy" aria-label="복사"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <div class="acct">
+          <div><div class="who">신랑 · 양지훈</div><div class="no"><b>하나은행</b><span>880-910609-48107</span></div></div>
+          <button class="copy" aria-label="복사"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+      </div>
+
+      <div class="panel reveal d2" id="bride">
+        <div class="acct">
+          <div><div class="who">아버지 · 선윤기</div><div class="no"><b>부산은행</b><span>112-2058-2638-01</span></div></div>
+          <button class="copy" aria-label="복사"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <div class="acct">
+          <div><div class="who">어머니 · 이상희</div><div class="no"><b>부산은행</b><span>300-12-014366-3</span></div></div>
+          <button class="copy" aria-label="복사"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <div class="acct">
+          <div><div class="who">신부 · 선민경</div><div class="no"><b>부산은행</b><span>112-2173-0552-09</span></div></div>
+          <button class="copy" aria-label="복사"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section id="closing" class="snap">
+    <div class="bg"></div>
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="close-en reveal">Thank you</div>
+      <p class="close-ko reveal d1">
+        두 사람의 새로운 시작을<br>따뜻한 마음으로 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.
+      </p>
+      <div class="close-names reveal d2">양지훈 &nbsp;·&nbsp; 선민경</div>
+      <div class="close-date reveal d2">2027 . 04 . 24</div>
+    </div>
+  </section>
+
+  <!-- lightbox / toast -->
+  <div id="lb"><span class="x">✕</span><img src="assets/location_map.png" alt="약도 확대" /></div>
+  <div id="toast">계좌번호가 복사되었습니다</div>
+
+  <script>
+    /* ---- map app links (naver는 HTML에 직접 지정) ---- */
+    (function(){
+      var addr = "부산광역시 남구 대연동 황령대로 401-9";
+      document.getElementById('kakao').href = "https://map.kakao.com/link/search/" + encodeURIComponent(addr);
+    })();
+
+    /* ---- calendar (April 2027) ---- */
+    (function(){
+      var year=2027, month=3, markDay=24; // month 0-based: 3 = April
+      var first=new Date(year,month,1).getDay();
+      var days=new Date(year,month+1,0).getDate();
+      var head=['S','M','T','W','T','F','S'];
+      var html='<table><thead><tr>';
+      head.forEach(function(h,i){ html+='<th'+(i===0?' class="sun"':'')+'>'+h+'</th>'; });
+      html+='</tr></thead><tbody><tr>';
+      for(var i=0;i<first;i++){ html+='<td></td>'; }
+      for(var d=1;d<=days;d++){
+        var dow=(first+d-1)%7;
+        var cls=[];
+        if(dow===0) cls.push('sun');
+        if(d===markDay) cls.push('mark');
+        html+='<td'+(cls.length?' class="'+cls.join(' ')+'"':'')+'>'+(d===markDay?'<span>'+d+'</span>':d)+'</td>';
+        if(dow===6 && d<days) html+='</tr><tr>';
+      }
+      html+='</tr></tbody></table>';
+      document.getElementById('cal').innerHTML=html;
+    })();
+
+    /* ---- countdown ---- */
+    (function(){
+      var target=new Date(2027,3,24,17,0,0).getTime();
+      var d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
+      function pad(n){return (n<10?'0':'')+n;}
+      function tick(){
+        var diff=target-Date.now();
+        if(diff<0){ d.textContent='00';h.textContent='00';m.textContent='00';s.textContent='00'; return; }
+        var dd=Math.floor(diff/86400000);
+        var hh=Math.floor(diff%86400000/3600000);
+        var mm=Math.floor(diff%3600000/60000);
+        var ss=Math.floor(diff%60000/1000);
+        d.textContent=dd; h.textContent=pad(hh); m.textContent=pad(mm); s.textContent=pad(ss);
+      }
+      tick(); setInterval(tick,1000);
+
+      // days since first meeting → wedding (fixed)
+      var start=new Date(2020,2,15), wed=new Date(2027,3,24);
+      var together=Math.round((wed-start)/86400000)+1;
+      document.getElementById('together').textContent=together.toLocaleString('en-US');
+    })();
+
+    /* ---- reveal on scroll ---- */
+    (function(){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+      },{threshold:.18});
+      document.querySelectorAll('.reveal').forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
+    })();
+
+    /* ---- account tabs ---- */
+    (function(){
+      var tabs=document.querySelectorAll('.tab');
+      tabs.forEach(function(t){
+        t.addEventListener('click',function(){
+          tabs.forEach(function(x){x.classList.remove('on');});
+          t.classList.add('on');
+          document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+          document.getElementById(t.dataset.p).classList.add('on');
+        });
+      });
+    })();
+
+    /* ---- copy ---- */
+    (function(){
+      var toast=document.getElementById('toast'),tid;
+      function show(){ toast.classList.add('on'); clearTimeout(tid); tid=setTimeout(function(){toast.classList.remove('on');},1800); }
+      document.querySelectorAll('.copy').forEach(function(b){
+        b.addEventListener('click',function(){
+          var span=b.closest('.acct').querySelector('.no span');
+          var txt=(span?span.textContent:'').replace(/\D/g,''); // 숫자만 복사
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            navigator.clipboard.writeText(txt).then(show,function(){fallback(txt);});
+          } else { fallback(txt); }
+        });
+      });
+      function fallback(txt){
+        var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+        try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); show();
+      }
+    })();
+
+    /* ---- lightbox ---- */
+    (function(){
+      var lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+      function open(src){ if(src) lbImg.src=src; lb.classList.add('on'); }
+      var mapSrc='assets/location_map.png';
+      document.getElementById('mapimg').addEventListener('click',function(){ open(mapSrc); });
+      var locPane=document.querySelector('#location .pane');
+      if(locPane) locPane.addEventListener('click',function(){ open(mapSrc); });
+      document.querySelectorAll('#gallery .g-item img').forEach(function(im){
+        im.addEventListener('click',function(){ open(im.currentSrc||im.src); });
+      });
+      lb.addEventListener('click',function(){ lb.classList.remove('on'); });
+    })();
+
+    /* ---- 데스크톱 마우스 휠: 섹션 간 완만한 스크롤 ----
+       (터치 기기는 wheel 이벤트가 없어 네이티브 스냅 그대로 유지) */
+    (function(){
+      var DURATION = 650; // ms, 클수록 더 완만 / 작을수록 빠름
+      var root = document.scrollingElement || document.documentElement;
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+      var animating = false, snapOff = false, lb = document.getElementById('lb');
+
+      function easeInOutCubic(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
+
+      function currentIndex(){
+        var y = root.scrollTop, best = 0, bestD = Infinity;
+        for (var i=0;i<sections.length;i++){
+          var d = Math.abs(sections[i].offsetTop - y);
+          if (d < bestD){ bestD = d; best = i; }
+        }
+        return best;
+      }
+
+      function animateTo(top){
+        animating = true;
+        var start = root.scrollTop, dist = top - start, t0 = null;
+        function step(ts){
+          if (t0 === null) t0 = ts;
+          var p = Math.min((ts - t0) / DURATION, 1);
+          root.scrollTop = start + dist * easeInOutCubic(p);
+          if (p < 1) requestAnimationFrame(step);
+          else { animating = false; }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // 내부 스크롤이 남은 섹션(내용이 한 화면보다 긴 경우)은 네이티브 스크롤 허용
+      function hasInnerScroll(dir){
+        var sec = sections[currentIndex()];
+        var sc = sec.querySelector('.wrap') || sec;
+        if (sc.scrollHeight - sc.clientHeight > 4){
+          var atTop = sc.scrollTop <= 0;
+          var atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+          if (dir > 0 && !atBottom) return true;
+          if (dir < 0 && !atTop) return true;
+        }
+        return false;
+      }
+
+      window.addEventListener('wheel', function(e){
+        if (lb.classList.contains('on')) return;        // 약도 확대 중엔 비활성
+        // 휠을 쓰는 기기에서만 네이티브 스냅을 끄고 JS가 이동을 담당
+        if (!snapOff){ document.documentElement.style.scrollSnapType = 'none'; snapOff = true; }
+        var dir = e.deltaY > 0 ? 1 : (e.deltaY < 0 ? -1 : 0);
+        if (dir === 0) return;
+        if (hasInnerScroll(dir)) return;                // 긴 섹션은 자연 스크롤
+        e.preventDefault();
+        if (animating) return;                          // 애니메이션 중 입력 무시 → 한 번에 한 섹션
+        var target = currentIndex() + dir;
+        if (target < 0 || target >= sections.length) return;
+        animateTo(sections[target].offsetTop);
+      }, { passive:false });
+
+      // 키보드도 동일하게 완만 이동
+      window.addEventListener('keydown', function(e){
+        var map = { 'PageDown':1, 'PageUp':-1, 'ArrowDown':1, 'ArrowUp':-1, ' ':1, 'Home':'top', 'End':'bottom' };
+        if (!(e.key in map)) return;
+        if (lb.classList.contains('on')) return;
+        var ae = document.activeElement;
+        if (ae && /^(INPUT|TEXTAREA|BUTTON|A|SELECT)$/.test(ae.tagName)) return; // 버튼/링크 포커스 시 양보
+        if (!snapOff){ document.documentElement.style.scrollSnapType = 'none'; snapOff = true; }
+        e.preventDefault();
+        if (animating) return;
+        var idx = currentIndex(), target;
+        if (map[e.key] === 'top') target = 0;
+        else if (map[e.key] === 'bottom') target = sections.length - 1;
+        else target = Math.max(0, Math.min(sections.length - 1, idx + map[e.key]));
+        animateTo(sections[target].offsetTop);
+      });
+    })();
+  </script>
 </body>
 </html>

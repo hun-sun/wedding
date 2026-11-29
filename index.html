@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="format-detection" content="telephone=no" />
   <title>양지훈 · 선민경 결혼합니다 | 2027.04.24</title>
 
   <!-- 카카오톡 / 메신저 링크 미리보기 (Open Graph) -->
@@ -244,6 +245,40 @@
     .way .body .k{color:var(--sage-deep);font-weight:400;margin-right:6px;}
     .way .body .routes{color:var(--muted);font-size:.84rem;letter-spacing:.02em;}
 
+    /* ---------- directions: 목록 + 바텀시트 ---------- */
+    .dir-list{text-align:left;border-top:1px solid var(--line);margin-top:28px;}
+    .dir-item{
+      width:100%;background:none;border:none;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:18px 4px;cursor:pointer;font-family:var(--serif);
+      font-size:1rem;font-weight:400;letter-spacing:.08em;color:var(--ink);
+      transition:background .25s var(--ease);
+    }
+    .dir-item:active{background:rgba(0,0,0,.03);}
+    .dir-item .lab{display:flex;align-items:center;gap:12px;}
+    .dir-item .lab .tag{font-family:var(--disp);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-deep);border:1px solid var(--line);border-radius:20px;padding:3px 10px;}
+    .dir-item .arrow{width:8px;height:8px;border-top:1.3px solid var(--muted);border-right:1.3px solid var(--muted);transform:rotate(45deg);margin-right:6px;flex:none;}
+    .dir-hint{margin-top:18px;font-size:.8rem;letter-spacing:.04em;color:var(--muted);font-weight:300;}
+
+    #sheet{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:center;background:rgba(30,26,22,.5);}
+    #sheet.on{display:flex;animation:fade .3s var(--ease);}
+    .sheet-card{
+      width:100%;max-width:540px;background:var(--bg-soft);
+      border-radius:18px 18px 0 0;position:relative;
+      padding:28px 26px calc(30px + env(safe-area-inset-bottom));
+      max-height:80vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      box-shadow:0 -12px 44px rgba(0,0,0,.2);animation:sheetUp .32s var(--ease);
+    }
+    @keyframes sheetUp{from{transform:translateY(100%);}to{transform:none;}}
+    .sheet-x{position:absolute;top:16px;right:18px;background:none;border:none;font-family:var(--disp);font-size:1.3rem;line-height:1;color:var(--muted);cursor:pointer;}
+    .sheet-tag{font-family:var(--disp);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-deep);}
+    .sheet-title{font-family:var(--serif);font-size:1.22rem;font-weight:400;letter-spacing:.06em;margin:6px 0 18px;color:var(--ink);}
+    .sheet-body{font-size:.96rem;line-height:2;color:var(--ink-soft);font-weight:300;}
+    .sheet-body .line{display:block;}
+    .sheet-body .k{color:var(--sage-deep);font-weight:400;margin-right:6px;}
+    .sheet-body .routes{color:var(--muted);font-size:.86rem;letter-spacing:.02em;}
+    @media (min-width:768px){ .sheet-card{border-radius:14px;margin-bottom:6vh;} }
+
     /* ---------- account ---------- */
     #account .wrap{max-width:520px;}
     .acc-sub{font-size:1rem;line-height:2.1;color:var(--ink-soft);font-weight:300;}
@@ -287,10 +322,51 @@
       opacity:0;pointer-events:none;transition:opacity .35s var(--ease),translate .35s var(--ease);}
     #toast.on{opacity:1;translate:-50% 0;}
 
+    /* ======= MOBILE: 한 섹션 = 한 화면 (스크롤 없이 여유있게) ======= */
+    @media (max-width:767px){
+      .eyebrow{margin-bottom:22px;}
+
+      /* 갤러리: 가로 필름스트립 (세로로 넘치지 않게) */
+      #gallery .grid{
+        display:flex;grid-template-columns:none;gap:12px;margin-top:24px;
+        overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+        padding-bottom:10px;scrollbar-width:none;
+      }
+      #gallery .grid::-webkit-scrollbar{display:none;}
+      #gallery .g-item{flex:0 0 68%;scroll-snap-align:center;}
+      .gallery-script{font-size:1.3rem;}
+
+      /* 오시는 길: 교통편은 별도 페이지(#directions)로 → 여기선 숨김 */
+      #location .ways{display:none;}
+      .map-card{margin-top:22px;padding:8px;}
+
+      /* 달력 섹션: 여백 + 축소 */
+      .date-head{font-size:2.4rem;}
+      .date-sub{margin-top:10px;font-size:.92rem;}
+      .cal{max-width:264px;margin:20px auto 4px;}
+      .cal th{padding-bottom:10px;}
+      .cal td{padding:5px 0;}
+      .cal td.mark::before{width:30px;height:30px;}
+      .count{margin-top:16px;max-width:320px;}
+      .count .n{font-size:1.75rem;}
+      .dplus{margin-top:18px;font-size:.88rem;line-height:1.85;}
+
+      /* 계좌: 3장 한 화면 + 여백 */
+      .kr-title{margin-bottom:16px;}
+      .acc-sub{font-size:.94rem;line-height:1.8;}
+      .tabs{margin:14px auto 14px;}
+      .panel{gap:12px;}
+      .acct{padding:17px 20px;}
+
+      /* 오시는 길(장소 페이지) 살짝 축소 */
+      #directions .ways{margin-top:26px;}
+    }
+
     /* desktop refinement */
     @media (min-width:768px){
       body{line-height:2;}
       .screen{padding:0 40px;}
+      #directions{display:none;}   /* 오시는 길 2페이지는 모바일 전용 */
       .cover-names{font-size:2.7rem;}
       .cover-script{font-size:1.05rem;}
       .cover-label{font-size:.76rem;}
@@ -509,6 +585,15 @@
     </div>
   </section>
 
+  <!-- ============ DIRECTIONS (모바일 전용 2페이지) ============ -->
+  <section id="directions" class="screen snap">
+    <div class="wrap">
+      <div class="eyebrow reveal"><span class="idx">03</span><span class="bar"></span>Directions</div>
+      <div class="dir-list reveal d1" id="dirList"><!-- JS로 채움 --></div>
+      <div class="dir-hint reveal d2">항목을 누르면 자세히 볼 수 있어요</div>
+    </div>
+  </section>
+
   <!-- ============ GALLERY ============ -->
   <section id="gallery" class="screen snap">
     <div class="wrap">
@@ -588,6 +673,16 @@
   <!-- lightbox / toast -->
   <div id="lb"><span class="x">✕</span><img src="assets/location_map.png" alt="약도 확대" /></div>
   <div id="toast">계좌번호가 복사되었습니다</div>
+
+  <!-- 오시는 길 상세 바텀시트 (모바일) -->
+  <div id="sheet" aria-hidden="true">
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet-x" id="sheetX" aria-label="닫기">✕</button>
+      <div class="sheet-tag" id="sheetTag"></div>
+      <h3 class="sheet-title" id="sheetTitle"></h3>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
 
   <script>
     /* ---- map app links (naver는 HTML에 직접 지정) ---- */
@@ -694,12 +789,47 @@
       lb.addEventListener('click',function(){ lb.classList.remove('on'); });
     })();
 
+    /* ---- 오시는 길: 목록 + 바텀시트 팝업 ---- */
+    (function(){
+      var DIR = [
+        { tag:'Subway', title:'지하철', body:'<span class="line"><span class="k">2호선 남천역</span>4번 출구 → 셔틀버스 이용</span>' },
+        { tag:'Bus', title:'버스', body:'<span class="line"><span class="k">대남교차로 · 남천역</span>셔틀버스 이용</span><span class="line routes">20, 39, 40, 41, 42, 51, 83-1, 83, 108, 131, 155, 1001, 1003</span><span class="line" style="margin-top:10px;"><span class="k">동원 보라 아파트</span>도보 5분</span><span class="line routes">38, 583</span>' },
+        { tag:'Train', title:'철도', body:'<span class="line">부산역 → 지하철 1호선(노포 방면) → 서면역에서 2호선 환승(장산 방면) → 남천역 4번 출구 → 셔틀버스 이용</span>' },
+        { tag:'Shuttle', title:'셔틀버스', body:'<span class="line">2호선 남천역 4번 출구 230m 앞 <span class="k">더샵 입구</span>(103동 근처)에서 승·하차</span>' },
+        { tag:'Parking', title:'주차', body:'<span class="line">본 건물 B5층 · B1층 · 지상 주차장 · 타워 주차장</span>' }
+      ];
+      var list=document.getElementById('dirList');
+      if(!list) return;
+      list.innerHTML = DIR.map(function(d,i){
+        return '<button class="dir-item" data-i="'+i+'"><span class="lab"><span class="tag">'+d.tag+'</span>'+d.title+'</span><span class="arrow"></span></button>';
+      }).join('');
+
+      var sheet=document.getElementById('sheet'),
+          sTag=document.getElementById('sheetTag'),
+          sTitle=document.getElementById('sheetTitle'),
+          sBody=document.getElementById('sheetBody');
+      function openSheet(i){
+        var d=DIR[i]; if(!d) return;
+        sTag.textContent=d.tag; sTitle.textContent=d.title; sBody.innerHTML=d.body;
+        sheet.classList.add('on'); sheet.setAttribute('aria-hidden','false');
+        sheet.querySelector('.sheet-card').scrollTop=0;
+      }
+      function closeSheet(){ sheet.classList.remove('on'); sheet.setAttribute('aria-hidden','true'); }
+      list.addEventListener('click',function(e){
+        var btn=e.target.closest('.dir-item'); if(btn) openSheet(+btn.dataset.i);
+      });
+      document.getElementById('sheetX').addEventListener('click',closeSheet);
+      sheet.addEventListener('click',function(e){ if(e.target===sheet) closeSheet(); }); // 바깥 탭 닫기
+      window.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
+    })();
+
     /* ---- 데스크톱 마우스 휠: 섹션 간 완만한 스크롤 ----
        (터치 기기는 wheel 이벤트가 없어 네이티브 스냅 그대로 유지) */
     (function(){
       var DURATION = 650; // ms, 클수록 더 완만 / 작을수록 빠름
       var root = document.scrollingElement || document.documentElement;
-      var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section'))
+        .filter(function(s){ return s.offsetParent !== null; }); // 숨겨진 섹션(모바일 전용 등) 제외
       var animating = false, snapOff = false, lb = document.getElementById('lb');
 
       function easeInOutCubic(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
